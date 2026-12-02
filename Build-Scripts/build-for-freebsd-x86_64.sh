@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 PathToScript="$( dirname "$(readlink -f "$0")")"
-OutputDir="$PathToScript/output"
+OutputDir="$PathToScript/Output"
 cd "$PathToScript"
 if [ ! -e "$OutputDir" ]; then
 	if ! mkdir "$OutputDir"; then echo "Error create output dir..."; fi
 fi
 
-gcc src/main.c -o "$OutputDir/ChimbaBenchCL-FBSD" \
+gcc ../src/main.c -o "$OutputDir/ChimbaBenchCL-FBSD-x86_64" \
   -DCL_TARGET_OPENCL_VERSION=100 \
   -I./ChimbaBenchCL-Build-Tools/OpenCL-SDK-v2026.05.29-freebsd-x64/include \
   -L./ChimbaBenchCL-Build-Tools/OpenCL-SDK-v2026.05.29-freebsd-x64/lib \
